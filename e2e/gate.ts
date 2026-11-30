@@ -265,6 +265,11 @@ export async function expectNoHorizontalOverflow(page: Page, label: string): Pro
     // the document's scroll width — naming it sends you off fixing the wrong
     // element.
     const clipped = (el: Element): boolean => {
+      // An absolutely positioned box is clipped by its CONTAINING BLOCK, not by
+      // the nearest scroller, so skip ancestors that do not establish one.
+      const pos = getComputedStyle(el).position;
+      if (pos === "fixed") return false;
+      let needPositioned = pos === "absolute";
       let n = el.parentElement;
       // Stop BEFORE <body>. When `body { overflow-x: hidden }` propagates to the
       // viewport, body itself answers "hidden" to this walk — so every element
@@ -272,7 +277,22 @@ export async function expectNoHorizontalOverflow(page: Page, label: string): Pro
       // reports nothing at all. That is the failure this whole check exists to
       // avoid: a viewport-level clip is the DEFECT, not a legitimate scroller.
       while (n && n !== doc && n !== document.body) {
-        const ox = getComputedStyle(n).overflowX;
+        const style = getComputedStyle(n);
+        if (needPositioned) {
+          if (
+            style.position === "static" &&
+            style.transform === "none" &&
+            style.filter === "none" &&
+            style.perspective === "none" &&
+            !style.contain.includes("paint") &&
+            !style.contain.includes("layout")
+          ) {
+            n = n.parentElement;
+            continue;
+          }
+          needPositioned = false;
+        }
+        const ox = style.overflowX;
         if (ox === 'auto' || ox === 'scroll' || ox === 'hidden' || ox === 'clip') return true;
         n = n.parentElement;
       }
