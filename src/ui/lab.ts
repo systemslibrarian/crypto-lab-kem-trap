@@ -609,6 +609,11 @@ function oraclePanel(): HTMLElement {
     scopeNote(
       'a working key-recovery or timing attack. The Kyber plaintext-checking oracle and KyberSlash timing recovery are named and linked, not executed here.',
     ),
+    el('p', { class: 'note', id: 'pc-oracle-sidechannel' }, [
+      'December 8, 2026 research update (preprint · demonstrated under a physical leakage and profiling model): ',
+      el('a', { href: 'https://eprint.iacr.org/2026/3152', target: '_blank', rel: 'noopener' }, ['Tran, Hermelink, Mårtensson, Petri, Zhang, Guo and Johansson, ePrint 2026/3152']),
+      ' (preprint, received December 1, 2026) study plaintext-checking oracles obtained from a physical side channel rather than from a caller’s error message. The attacker measures leakage from the device during decapsulation and first profiles a device of the same type to build templates. On STM32F415 boards running unmasked (pqm4) and masked (mkm4) ML-KEM, across seven physical setups, the techniques reduce the queries needed for key recovery, by up to about 2.2× on devices. Cross-device, the unmasked implementation was fully recovered after recalibration; masked cross-device results were mixed, and some of their full-key figures are extrapolated. This is not a remote attack and not a break of ML-KEM: it needs physical measurement of the target and a profiled device. It is distinct from the simulated caller feedback above, which models software revealing why decapsulation failed. This lab measures no power, electromagnetic or timing leakage and does not reproduce the paper’s results.',
+    ]),
   );
   return p;
 }

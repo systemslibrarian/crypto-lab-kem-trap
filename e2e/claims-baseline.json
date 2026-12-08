@@ -1,0 +1,7 @@
+{
+  "capturedFrom": "main @ ce43233 (pre-edit build); #pc-oracle-sidechannel removed; per-load random key/ciphertext bytes masked",
+  "capturedAt": "2026-12-08",
+  "sha256": "cae83b7b0ab6f1156c13876a1ea277f8fa7ec28395b923181defba13845c99ac",
+  "length": 16111,
+  "textContentNote": "Not pinned: hidden textContent carries unseparated per-load random key/ciphertext bytes that no stable mask covers. The visible innerText hash (all rendered outputs, with random byte runs masked) was identical across 40+ pre-edit loads."
+}

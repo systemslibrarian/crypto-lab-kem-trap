@@ -1,0 +1,97 @@
+import { test, expect, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+/*
+ * Research note for ePrint 2026/3152 (Tran, Hermelink, Mårtensson, Petri,
+ * Zhang, Guo, Johansson; received 2026-12-01). Expected strings come from the
+ * source: abstract — plaintext-checking oracles from side channels, template
+ * (profiling) attacks, seven physical setups, masked and unmasked, cross-device
+ * recalibration; body — STM32F415, pqm4 / mkm4, up to 2.2x fewer queries on
+ * devices, masked cross-device full-key figures extrapolated, no remote attack.
+ */
+const here = dirname(fileURLToPath(import.meta.url));
+const ID = 'pc-oracle-sidechannel';
+const STANDARDIZED = /(ML-KEM|ML-DSA|FN-DSA|AES|X25519|P-256|P-384)/;
+const NEGATED = /\bnot (?:a |an )?(?:mathematical |general )?(?:break|broken)\b/gi;
+
+function breakWordingNearPrimitive(text: string): string[] {
+  const cleaned = text.replace(NEGATED, 'NEGATED');
+  const hits: string[] = [];
+  for (const m of cleaned.matchAll(/\b(broken|break|breaks|insecure)\b/gi)) {
+    const window = cleaned.slice(Math.max(0, m.index! - 80), m.index! + 80);
+    if (STANDARDIZED.test(window)) hits.push(window);
+  }
+  return hits;
+}
+/** Per-load random key/ciphertext bytes (and their "byte N changed" labels) are masked. */
+const normalise = (s: string) =>
+  s.replace(/\s+/g, ' ').trim()
+    .replace(/ byte \d+ changed\b/g, '').replace(/\s+/g, ' ')
+    .replace(/(?:\b[0-9a-f]{2}\b ){3,}\b[0-9a-f]{2}\b/g, '<bytes>')
+    .replace(/\b[0-9A-Fa-f]{8,}\b/g, '<hex>')
+    .replace(/(?:\b[0-9A-F]{2}\b ){7}\b[0-9A-F]{2}\b/g, '<fingerprint>')
+    .replace(/\b[0-9a-f]{6,}…/g, '<hex…>')
+    .replace(/\b\d{8,}\b/g, '<num>')
+    .replace(/\b6[34]-bit\b/g, '<6x>-bit');
+
+async function noteText(page: Page) {
+  await page.goto('./');
+  const note = page.locator(`#${ID}`);
+  await expect(note).toHaveCount(1);
+  return (await note.evaluate((el) => el.textContent ?? '')).replace(/\s+/g, ' ');
+}
+
+test.describe('Side-channel PC-oracle note (ePrint 2026/3152)', () => {
+  test('(a) source ID and official link', async ({ page }) => {
+    const t = await noteText(page);
+    expect(t).toContain('ePrint 2026/3152');
+    expect(t).toContain('Tran, Hermelink, Mårtensson, Petri, Zhang, Guo and Johansson');
+    await expect(page.locator(`#${ID} a`)).toHaveAttribute('href', 'https://eprint.iacr.org/2026/3152');
+  });
+
+  test('(b) date and classification', async ({ page }) => {
+    const t = await noteText(page);
+    expect(t).toContain('December 8, 2026 research update');
+    expect(t).toContain('received December 1, 2026');
+    expect(t).toContain('preprint · demonstrated under a physical leakage and profiling model');
+  });
+
+  test('(c) scope caveats: physical, profiled, not remote, not a break, distinct from the simulated caller', async ({ page }) => {
+    const t = await noteText(page);
+    for (const s of ['physical side channel', 'profiles a device of the same type', 'STM32F415', 'pqm4', 'mkm4', 'seven physical setups', 'extrapolated', 'not a remote attack', 'not a break of ML-KEM', 'distinct from the simulated caller feedback', 'does not reproduce']) {
+      expect(t).toContain(s);
+    }
+    // It sits in the caller-oracle panel, not in the KyberSlash or comparison material.
+    await expect(page.locator(`#oracle #${ID}`)).toHaveCount(1);
+  });
+
+  test('(d) no break/insecure wording next to a standardized primitive', async ({ page }) => {
+    expect(breakWordingNearPrimitive(await noteText(page))).toEqual([]);
+  });
+
+  test('(e) lab outputs are unchanged apart from the note', async ({ page }) => {
+    const baseline = JSON.parse(readFileSync(join(here, 'claims-baseline.json'), 'utf8'));
+    await page.goto('./');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(800);
+    const visible = String(await page.evaluate(`document.getElementById('${ID}')?.remove(), document.body.innerText`));
+    // Hidden textContent is not compared: see textContentNote in the baseline.
+    expect(createHash('sha256').update(normalise(visible)).digest('hex')).toBe(baseline.sha256);
+  });
+
+  test('(f) README carries the same citation', () => {
+    const readme = readFileSync(join(here, '..', 'README.md'), 'utf8');
+    const line = readme.split('\n').find((l) => l.includes('ePrint 2026/3152'))!;
+    expect(line).toContain('](https://eprint.iacr.org/2026/3152)');
+    expect(line).toContain('preprint · demonstrated under a physical leakage and profiling model');
+    expect(line).toContain('not a remote attack and not a break of ML-KEM');
+    expect(line).toContain('does not reproduce');
+    expect(breakWordingNearPrimitive(line)).toEqual([]);
+    expect(readme).not.toMatch(/opencryptology\.org|utm_/);
+    // KyberSlash text is untouched.
+    expect(readme).toContain('[KyberSlash](https://eprint.iacr.org/2024/1049)');
+  });
+});
