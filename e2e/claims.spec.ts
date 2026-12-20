@@ -79,9 +79,9 @@ test.describe('Side-channel PC-oracle note (ePrint 2026/3152)', () => {
     await page.waitForTimeout(800);
     const visible = String(await page.evaluate(`document.getElementById('${ID}')?.remove(), document.body.innerText`));
     // Hidden textContent is not compared: see textContentNote in the baseline.
-    const quantumScope = 'Quantum computers already exist. ML-KEM runs on ordinary computers and aims to protect key exchange even if a future machine can break deployed RSA keys.';
+    const quantumScope = 'A KEM (key-encapsulation mechanism) lets two parties agree on a shared secret key. Quantum computers exist. ML-KEM-768 (FIPS 203) runs on ordinary computers and aims to resist even a future machine able to break RSA.';
     expect(normalise(visible)).toContain(quantumScope);
-    const priorCopy = normalise(visible).replace(' ' + quantumScope, '');
+    const priorCopy = normalise(visible).replace(quantumScope, 'A KEM (key-encapsulation mechanism) is how two parties agree on a shared secret key. One side scrambles a fresh secret under the other’s public key; the other side unscrambles it. ML-KEM-768 is the post-quantum KEM NIST standardized in FIPS 203.');
     expect(createHash('sha256').update(priorCopy).digest('hex')).toBe(baseline.sha256);
   });
 

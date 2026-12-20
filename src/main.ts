@@ -31,7 +31,7 @@ const intro = el('section', { class: 'intro', 'aria-label': 'What this is' }, [
   el('p', {
     class: 'intro-text',
     text:
-      'A KEM (key-encapsulation mechanism) is how two parties agree on a shared secret key. One side scrambles a fresh secret under the other’s public key; the other side unscrambles it. ML-KEM-768 is the post-quantum KEM NIST standardized in FIPS 203. Quantum computers already exist. ML-KEM runs on ordinary computers and aims to protect key exchange even if a future machine can break deployed RSA keys.',
+      'A KEM (key-encapsulation mechanism) lets two parties agree on a shared secret key. Quantum computers exist. ML-KEM-768 (FIPS 203) runs on ordinary computers and aims to resist even a future machine able to break RSA.',
   }),
   el('p', {
     class: 'intro-text',
