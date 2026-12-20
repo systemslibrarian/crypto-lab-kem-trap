@@ -31,7 +31,7 @@ const intro = el('section', { class: 'intro', 'aria-label': 'What this is' }, [
   el('p', {
     class: 'intro-text',
     text:
-      'A KEM (key-encapsulation mechanism) lets two parties agree on a shared secret key. Quantum computers exist. Fault tolerance limits errors. Q-Day also requires enough capacity and speed to break a deployed public-key system such as RSA. ML-KEM-768 (FIPS 203) runs on ordinary computers and aims to protect the shared secret even then.',
+      'A KEM (key-encapsulation mechanism) lets two parties agree on a shared secret key. Quantum computers exist. Even a fault-tolerant one can be too small for Q-Day, when it could break real RSA keys. ML-KEM-768 (FIPS 203) runs on ordinary computers.',
   }),
   el('p', {
     class: 'intro-text',

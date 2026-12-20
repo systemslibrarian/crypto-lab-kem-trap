@@ -79,7 +79,7 @@ test.describe('Side-channel PC-oracle note (ePrint 2026/3152)', () => {
     await page.waitForTimeout(800);
     const visible = String(await page.evaluate(`document.getElementById('${ID}')?.remove(), document.body.innerText`));
     // Hidden textContent is not compared: see textContentNote in the baseline.
-    const quantumScope = 'A KEM (key-encapsulation mechanism) lets two parties agree on a shared secret key. Quantum computers exist. Fault tolerance limits errors. Q-Day also requires enough capacity and speed to break a deployed public-key system such as RSA. ML-KEM-768 (FIPS 203) runs on ordinary computers and aims to protect the shared secret even then.';
+    const quantumScope = 'A KEM (key-encapsulation mechanism) lets two parties agree on a shared secret key. Quantum computers exist. Even a fault-tolerant one can be too small for Q-Day, when it could break real RSA keys. ML-KEM-768 (FIPS 203) runs on ordinary computers.';
     expect(normalise(visible)).toContain(quantumScope);
     const priorCopy = normalise(visible).replace(quantumScope, 'A KEM (key-encapsulation mechanism) is how two parties agree on a shared secret key. One side scrambles a fresh secret under the other’s public key; the other side unscrambles it. ML-KEM-768 is the post-quantum KEM NIST standardized in FIPS 203.');
     expect(createHash('sha256').update(priorCopy).digest('hex')).toBe(baseline.sha256);
