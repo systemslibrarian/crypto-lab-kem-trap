@@ -79,7 +79,10 @@ test.describe('Side-channel PC-oracle note (ePrint 2026/3152)', () => {
     await page.waitForTimeout(800);
     const visible = String(await page.evaluate(`document.getElementById('${ID}')?.remove(), document.body.innerText`));
     // Hidden textContent is not compared: see textContentNote in the baseline.
-    expect(createHash('sha256').update(normalise(visible)).digest('hex')).toBe(baseline.sha256);
+    const quantumScope = 'Quantum computers already exist. ML-KEM runs on ordinary computers and aims to protect key exchange even if a future machine can break deployed RSA keys.';
+    expect(normalise(visible)).toContain(quantumScope);
+    const priorCopy = normalise(visible).replace(' ' + quantumScope, '');
+    expect(createHash('sha256').update(priorCopy).digest('hex')).toBe(baseline.sha256);
   });
 
   test('(f) README carries the same citation', () => {
