@@ -1,0 +1,10 @@
+[
+  {
+    "label": "ML-KEM specification",
+    "citation": "National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024.",
+    "doi": "10.6028/NIST.FIPS.203",
+    "catalogId": "CL11489",
+    "checkedUtc": "2026-12-21",
+    "note": "The defining algorithm, encoding and decapsulation specification."
+  }
+]
