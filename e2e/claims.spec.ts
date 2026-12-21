@@ -77,6 +77,23 @@ test.describe('Side-channel PC-oracle note (ePrint 2026/3152)', () => {
     await page.goto('./');
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(800);
+    const references = JSON.parse(readFileSync(join(here, '..', 'src', 'reading.json'), 'utf8')) as {
+      label: string; citation: string; doi: string; note: string;
+    }[];
+    const reading = page.locator('#further-reading');
+    await expect(reading).toBeVisible();
+    expect(await reading.evaluate(el => el.closest('main, details, [hidden]'))).toBeNull();
+    await expect(reading.locator('li')).toHaveCount(references.length);
+    for (const [i, reference] of references.entries()) {
+      const item = reading.locator('li').nth(i);
+      await expect(item.locator('a')).toHaveAttribute('href', `https://doi.org/${reference.doi}`);
+      await expect(item.locator('a')).toHaveText(`doi:${reference.doi}`);
+      expect((await item.innerText()).replace(/\s+/g, ' ').trim()).toBe(
+        `${reference.label}. ${reference.citation} doi:${reference.doi}. ${reference.note}`.replace(/\s+/g, ' ').trim(),
+      );
+    }
+    // Verify all added reading copy before comparing the original page snapshot.
+    await reading.evaluate(el => el.remove());
     const visible = String(await page.evaluate(`document.getElementById('${ID}')?.remove(), document.body.innerText`));
     // Hidden textContent is not compared: see textContentNote in the baseline.
     const quantumScope = 'A KEM (key-encapsulation mechanism) lets two parties agree on a shared secret key. Quantum computers exist. Even a fault-tolerant one can be too small for Q-Day, when it could break real RSA keys. ML-KEM-768 (FIPS 203) runs on ordinary computers.';
