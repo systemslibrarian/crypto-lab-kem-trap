@@ -1,4 +1,5 @@
 import './style.css';
+import { watchChallenge } from './challenge-link.ts';
 import { buildLab } from './ui/lab.ts';
 import { el } from './ui/dom.ts';
 
@@ -25,25 +26,10 @@ const hero = el('header', { class: 'cl-hero' }, [
   ]),
 ]);
 
-// Plain-language on-ramp — no math, before any hex or control (the §2 intro card).
-const intro = el('section', { class: 'intro', 'aria-label': 'What this is' }, [
-  el('h2', { class: 'intro-title', text: 'What is this?' }),
-  el('p', {
-    class: 'intro-text',
-    text:
-      'A KEM (key-encapsulation mechanism) lets two parties agree on a shared secret key. Quantum computers exist. Even a fault-tolerant one can be too small for Q-Day, when it could break real RSA keys. ML-KEM-768 (FIPS 203) runs on ordinary computers.',
-  }),
-  el('p', {
-    class: 'intro-text',
-    text:
-      'Here is the trap. The unscramble step — Decapsulation — never says “this ciphertext is bad.” By design it returns 32 random-looking bytes for ANY ciphertext, even a corrupted one. That is a security feature (it stops a whole class of attacks). But it means the KEM has quietly handed every remaining security decision to the program that called it. If that program assumes “I got 32 bytes” means “we share the right key,” the guarantees are already gone.',
-  }),
-  el('p', {
-    class: 'intro-text intro-text-dim',
-    text:
-      'Not production crypto — a teaching demo. The ML-KEM operations are real (@noble/post-quantum, FIPS 203, ACVP-validated) and run in your browser; the “callers” are deliberately minimal models built to expose one failure each.',
-  }),
-]);
-
-app.append(hero, intro);
+// index.html already holds what comes after the hero: the link to the Challenge and the
+// plain-language introduction. As static text they cost no script (see bundle-budget.mjs).
+app.prepend(hero);
 buildLab(app);
+
+// After the exhibits, so that a Challenge link scrolls on a page that has its final height.
+watchChallenge(document.getElementById('challenge')!);

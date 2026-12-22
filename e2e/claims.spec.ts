@@ -92,8 +92,13 @@ test.describe('Side-channel PC-oracle note (ePrint 2026/3152)', () => {
         `${reference.label}. ${reference.citation} doi:${reference.doi}. ${reference.note}`.replace(/\s+/g, ' ').trim(),
       );
     }
+    // The Challenge is an addition too: one link under the hero and one section after the exhibits.
+    const added = page.locator('.cl-hero + .challenge-callout, main + #challenge');
+    await expect(added).toHaveCount(2);
+    await expect(added.first()).toHaveText('🎯 Challenge — write your own attack in Python and measure it →');
     // Verify all added reading copy before comparing the original page snapshot.
     await reading.evaluate(el => el.remove());
+    await added.evaluateAll(nodes => nodes.forEach(node => node.remove()));
     const visible = String(await page.evaluate(`document.getElementById('${ID}')?.remove(), document.body.innerText`));
     // Hidden textContent is not compared: see textContentNote in the baseline.
     const quantumScope = 'A KEM (key-encapsulation mechanism) lets two parties agree on a shared secret key. Quantum computers exist. Even a fault-tolerant one can be too small for Q-Day, when it could break real RSA keys. ML-KEM-768 (FIPS 203) runs on ordinary computers.';

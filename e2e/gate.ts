@@ -197,7 +197,11 @@ export function reportCollected(): void {
 export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  await page.addInitScript((t) => {
+    // The Challenge runs Python in a sandboxed frame, which has no localStorage.
+    if (window.top !== window) return;
+    localStorage.setItem('theme', t);
+  }, theme);
   /* Not page.goto: a suite that navigates and starts asserting cannot
    * tell this lab's server from anyone else's. See e2e/identity.ts. */
   await assertThisLab(page, '.');
@@ -595,6 +599,24 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(page.locator('.mutation-status')).toContainText('valid ciphertext (untouched)');
   await expect(verdict(page, 'broken')).toHaveText('ACCEPT');
   await scan(page, `${theme} / preset: valid`);
+
+  /* -- The Python Challenge, which arrives late: as loaded, won and stopped -- */
+  await page.locator('.challenge-callout a').click();
+  const state = page.locator('#student-state');
+  await expect(state).toHaveAttribute('data-state', 'ready');
+  await scan(page, `${theme} / Challenge as loaded`);
+
+  await page.locator('#student-worked summary').click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(state).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scan(page, `${theme} / Challenge won`);
+
+  await page.locator('#student-code').fill('def recover(oracle) -> bytes:\n    return bytes(15)\n');
+  await page.locator('#student-run').click();
+  await expect(state).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scan(page, `${theme} / Challenge stopped by an error`);
 }
 
 /**

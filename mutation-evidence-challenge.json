@@ -1,0 +1,430 @@
+{
+  "recordedAt": "2026-12-22T11:19:16.116Z",
+  "testFile": "src/challenge/stale-buffer.test.ts",
+  "sourceSha256": "850c4cb91696f2b5d4bbd8342ee4df37b7b6306e9add3b83731f1029f04f2f4b",
+  "baselineArtifactSha256": "2583e56400fe209f3af53bb650c9c7e96ced9b9a1dc7009977462c8ec70d743f",
+  "restoredArtifactSha256": "2583e56400fe209f3af53bb650c9c7e96ced9b9a1dc7009977462c8ec70d743f",
+  "mutations": [
+    {
+      "name": "the note is dropped from the win",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "b58976c5201f3b1747e354ced81f4f6830058a05f7f1b4ccbfea786265f07655",
+      "failedTest": "needs the note and a ciphertext that Decaps refused, each on its own"
+    },
+    {
+      "name": "the refusal is dropped from the win",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "f3f73adbfa3db80d447ecefbfcbbcb0fa73276eaad820e5d5ffe214255b7b5cd",
+      "failedTest": "needs the note and a ciphertext that Decaps refused, each on its own"
+    },
+    {
+      "name": "one condition is enough",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "f7420c91491943aa09ad9a9aeeee9b5021b0b0cf2bea694301ffeef82a36bf41",
+      "failedTest": "needs the note and a ciphertext that Decaps refused, each on its own"
+    },
+    {
+      "name": "only a part of the note is compared",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "259decc9a1cd7b73dd2cd9809ae07e3fb630dc053ddb2dffc96286003c721624",
+      "failedTest": "needs the note and a ciphertext that Decaps refused, each on its own"
+    },
+    {
+      "name": "every ciphertext on Alice’s connection counts as refused",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "6862f1cf37cf276b5f8557202df70d071e6816ce45ef0757b7f5b06447958339",
+      "failedTest": "needs the note and a ciphertext that Decaps refused, each on its own"
+    },
+    {
+      "name": "return code 0 counts as the refusal",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "9b904a81f7369b03321cd2617267f25df4541c5d0b25ebe6494707bff79acdd9",
+      "failedTest": "needs the note and a ciphertext that Decaps refused, each on its own"
+    },
+    {
+      "name": "every answer is reported as a win",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "bad71b55fce6278eba3b885527463a4d1574020c3a2a3a19bc8e7025ecb35a7a",
+      "failedTest": "is won by the attack in fresh games, and not without either of its two ideas"
+    },
+    {
+      "name": "the attack wins nothing",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "27e232450a60b1039239bbfab9b7ea69de6440e3f61b1f355d215068ae7490d1",
+      "failedTest": "is won by the attack in fresh games, and not without either of its two ideas"
+    },
+    {
+      "name": "a win is explained as an ordinary session",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "c398d0bb9128f87987d9caa03791e48da09642c1e8b5339de3ed70c9f8119b8a",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the note read in an ordinary session is not explained",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "464bc12b95c81c08e167986442f5c29d93711f1317fde4c854b3a5c7c4fcebf1",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a closed session is explained as a wrong key",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "d6df2d611488196fe3be6bd8c2e35bca673590fc296484e8d61e782c799620e2",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a refused ciphertext is explained as an accepted one",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "3d842ad559143880e31d711b8cc6bfa50a45ca74bcbcb0783dda98591adc78d2",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "Alice’s unchanged ciphertext is not recognised",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "3eee89499349a2da6e29a90b239a708febb1f843bf391d5143e3352c9444c3d1",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "implicit rejection is not recognised",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "53e27b5affcb9a0c54b9513fa36eaf27d822dbf656f8765a08ad7fc115233708",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the win quotes the BROKEN caller as the SAFE one",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "a72e4b4cb7e71440b2d467a0b35de480c2ba9b99e92f85282e2a9c3a9df9399e",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the win states another return code",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "d67b361d2c87cf76fd206dd8fb5a157112afff5461b769c34904b7dfb4bf7fa3",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the BROKEN caller is replaced by the SAFE one",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "fdc6a65a61677a3c06b8607740579916f74d316e4f232ab716eff891e8d4e7b0",
+      "failedTest": "is won by the attack in fresh games, and not without either of its two ideas"
+    },
+    {
+      "name": "the SAFE caller is replaced by the BROKEN one",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "ce7796637bdd43cc94ded8b7d108836935247c4dcbf30820d2d5050f553d2fa8",
+      "failedTest": "gives nothing to open when Bob runs the SAFE caller"
+    },
+    {
+      "name": "the buffer is cleared before every call",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "0dd32ab97fdb11007c3adbf6f2127dffc8e5e6740ae93f858542241ae0f62a7f",
+      "failedTest": "is won by the attack in fresh games, and not without either of its two ideas"
+    },
+    {
+      "name": "the buffer starts with zeros",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "8f303acb034dd5cb45e2dba21b8b317416f0a3823dde74c9a42a756e6f8ccd01",
+      "failedTest": "starts with random bytes in a buffer that no call has written"
+    },
+    {
+      "name": "no earlier visitor was served",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "6a6d8ce0c1888e229cde2e4d86329504c0fc24e6552e12d9811510ff0fa3d962",
+      "failedTest": "starts with the secret of an earlier visitor in the buffer"
+    },
+    {
+      "name": "the earlier visitor was the student",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "11beb0f6e5c972dab8aad88cb8985c1e8a13bb72d3bd272d48a133212c23ba02",
+      "failedTest": "is won by the attack in fresh games, and not without either of its two ideas"
+    },
+    {
+      "name": "Bob sends sealed bytes without a session",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "0e69a3b76c30ec5eeba0e48532db2436c1fb8239e741fe461d0b89765090bc6d",
+      "failedTest": "gives nothing to open when Bob runs the SAFE caller"
+    },
+    {
+      "name": "the session key ignores the secret in the buffer",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "2e33aaa361237105b658ae30718420747cc62ef1a36d2b4d6e0f4b8a31edfd93",
+      "failedTest": "reproduces the independently computed values, and the BROKEN caller keys on what was in the buffer"
+    },
+    {
+      "name": "the session key ignores the ciphertext",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "b86a3779dea6b1ca1f3ada5ac441059afd5d8d038eda8d6743496e87a2cdc1a8",
+      "failedTest": "reproduces the independently computed values, and the BROKEN caller keys on what was in the buffer"
+    },
+    {
+      "name": "the message is not sealed",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "066620125604f7db942bb2c5244c6376bc3a1746e742b56391f106ec510921c0",
+      "failedTest": "reproduces the independently computed values, and the BROKEN caller keys on what was in the buffer"
+    },
+    {
+      "name": "the pad ignores the nonce",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "2be3ae77c51da1f4c59aba52f13b4bd3e1446450beb0402b261bbaf9b56f2644",
+      "failedTest": "reproduces the independently computed values, and the BROKEN caller keys on what was in the buffer"
+    },
+    {
+      "name": "the pad has another label",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "346b17add9e1cf943ed2f061b8a48c2bea1b23250e449092b441ef996205b4f0",
+      "failedTest": "reproduces the independently computed values, and the BROKEN caller keys on what was in the buffer"
+    },
+    {
+      "name": "every game has the same key pair",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "3722c0a56afbc869a256cc62c4a8f0001027e65e6ddf83fd660a201242286463",
+      "failedTest": "draws new keys, sessions, notes and nonces every time"
+    },
+    {
+      "name": "every game has the same earlier visitor",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "45a12fdb4780aece9c5e196585a0cdd74ac0ee876694e965c50e95bd37d01ffb",
+      "failedTest": "draws new keys, sessions, notes and nonces every time"
+    },
+    {
+      "name": "every game has the same session of Alice",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "3fef942b52d744abeb45576305304c09fd2cdd4c19d0cd47a379c2966e6027b7",
+      "failedTest": "draws new keys, sessions, notes and nonces every time"
+    },
+    {
+      "name": "the note is always the same",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "34e8b2f8e7f9a04d7e74d760cb08f5341a8891fb2b98e407370b5fc0ec527cf7",
+      "failedTest": "draws new keys, sessions, notes and nonces every time"
+    },
+    {
+      "name": "the nonce is always the same",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "5d28e69a0244c8bc9184e955805807b363115f8f0f1c95c8fc2f9594fabdefd4",
+      "failedTest": "draws new keys, sessions, notes and nonces every time"
+    },
+    {
+      "name": "encapsulate() always gives the same pair",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "41d4b4186fdf4413f3f226971b783eaf257743035df738478c7442da8362adcc",
+      "failedTest": "draws new keys, sessions, notes and nonces every time"
+    },
+    {
+      "name": "info() gives the ciphertext of the earlier visitor",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "0a7c29391a8104103f84fdd4acd74058e23317e76f6c242c4383b50e2e9f2e7b",
+      "failedTest": "pins the limits and the values that info() and encapsulate() give out"
+    },
+    {
+      "name": "info() gives the note in place of the greeting",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "591b79dbc31da7a95e0f33f9713c9737ed02cbe2b795572e5ea28c1c4a4e1242",
+      "failedTest": "pins the limits and the values that info() and encapsulate() give out"
+    },
+    {
+      "name": "info() gives Alice’s secret away",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "3de156d8ae5889672931f0b8d3b0b2fc24e67c739a1e9f45c67bccf356a11503",
+      "failedTest": "pins the limits and the values that info() and encapsulate() give out"
+    },
+    {
+      "name": "encapsulate() gives the session key in place of the secret",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "84abe181c5721fc00851e52e4123e1e346bc6c7b1f9e4b65d1dd195135453924",
+      "failedTest": "pins the limits and the values that info() and encapsulate() give out"
+    },
+    {
+      "name": "your own connection sends the note",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "6959bc49346cb2aeff80d5dc458c59a7c65ce6adb843dc633faa3ee43545a997",
+      "failedTest": "reproduces the independently computed values, and the BROKEN caller keys on what was in the buffer"
+    },
+    {
+      "name": "Alice’s connection sends the greeting",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "3171dad6cfd48ac00bbdb4bf0d06fc92139e1661f0774b6c4c1d51481c33a3fc",
+      "failedTest": "reproduces the independently computed values, and the BROKEN caller keys on what was in the buffer"
+    },
+    {
+      "name": "your own connection sends Alice’s tag",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "4cb22dd67fc91ac2e515845aca240f55c202f03a9fa7dde0de3a45b16b825c06",
+      "failedTest": "gives nothing to open when Bob runs the SAFE caller"
+    },
+    {
+      "name": "Alice’s connection sends a tag of yours",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "8e0185fcb7a72f86a3cd34830127008198754b68fa43b922cd578cf6723c40c3",
+      "failedTest": "gives nothing to open when Bob runs the SAFE caller"
+    },
+    {
+      "name": "your own connection counts as Alice’s",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "248a80d8f6cac8a1c1ea99c28eea3d9921d1c03c60cb1dc6975d48ca57b3b596",
+      "failedTest": "needs the note and a ciphertext that Decaps refused, each on its own"
+    },
+    {
+      "name": "Bob’s answer gives the bytes in his buffer away",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "b856a8fcd57cd022469f6063ef3c5aedb82d28a279e1f89e6a45e09a7e9f9920",
+      "failedTest": "reproduces the independently computed values, and the BROKEN caller keys on what was in the buffer"
+    },
+    {
+      "name": "the greeting is another text",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "4867686f3cb9370d7f74e4308c3eb9a14e562514ec1eb4de401a7ffa6396f9ea",
+      "failedTest": "pins the limits and the values that info() and encapsulate() give out"
+    },
+    {
+      "name": "info() and encapsulate() accept an argument",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "d35b4ba20e9fcc49976e5d895ff45bfaeb9ce159d3575c35f898e11ca29cd23a",
+      "failedTest": "stops the game on a wrong type, a wrong size or a second use of Alice’s connection"
+    },
+    {
+      "name": "info() refuses None, which the kit takes as no argument",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "19f4178a496025f1f5de62435955b6198840d0582257f9609afeb159eb537b07",
+      "failedTest": "stops the game on a wrong type, a wrong size or a second use of Alice’s connection"
+    },
+    {
+      "name": "info() takes every list as no argument",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "7fb54da632d3ca36f716e107fe9c5d0a08fa7e98cf69649f8071afac4e2291cd",
+      "failedTest": "stops the game on a wrong type, a wrong size or a second use of Alice’s connection"
+    },
+    {
+      "name": "a ciphertext may have any type",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "9a39dbbfc7b217dff2044aee95f5ca2c770c518b741a5dcac042010f8cf3fc25",
+      "failedTest": "stops the game on a wrong type, a wrong size or a second use of Alice’s connection"
+    },
+    {
+      "name": "a ciphertext may have any length",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "c0762a13212be1ecb4494f7a80cbcbabd8ce102a0280c2b6b20906890a05a7c0",
+      "failedTest": "stops the game on a wrong type, a wrong size or a second use of Alice’s connection"
+    },
+    {
+      "name": "the longest ciphertext is one byte shorter",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "dc4818e33c4737e6726b4794ff777fdc3ae52b548d959de293a8746259013c78",
+      "failedTest": "counts every wrong length as refused, also one byte more and nothing at all"
+    },
+    {
+      "name": "Alice’s connection can be used again",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "29ba03a67b5553f5792418b7286745042e8fb2d39cedb5d21584f47938b3a7ec",
+      "failedTest": "stops the game on a wrong type, a wrong size or a second use of Alice’s connection"
+    },
+    {
+      "name": "an answer may have any type",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "e0b333d496f7ff77bb00f0e23a0a89f1eb1aa75c3a3be45133c6818c3da820a9",
+      "failedTest": "stops the game on a wrong type, a wrong size or a second use of Alice’s connection"
+    },
+    {
+      "name": "an answer may have any length",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "c0ed329aefbcd188ff3596d081b23fe715309319588e56e7486c288e8add8423",
+      "failedTest": "stops the game on a wrong type, a wrong size or a second use of Alice’s connection"
+    },
+    {
+      "name": "a short answer is accepted",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "0a551e1d8c61e789e0e7e5c4519980159a5434a57bb35bbd4b87e90253263669",
+      "failedTest": "stops the game on a wrong type, a wrong size or a second use of Alice’s connection"
+    },
+    {
+      "name": "Bob answers nine ciphertexts",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "dbcb9d4cad447dd376ab67d7b4deaee3d02ac64aab4b2fb0bae3672250507bf2",
+      "failedTest": "pins the limits and the values that info() and encapsulate() give out"
+    },
+    {
+      "name": "there are 17 free calls",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "c6096b33f5e2f6c6a84c2ed1608ef4e231375ce78384b673bead3cf592f1d540",
+      "failedTest": "pins the limits and the values that info() and encapsulate() give out"
+    },
+    {
+      "name": "the longest ciphertext has 4096 bytes",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "b7f9fc5e50eb460e7f23a02a86135de77dcc8e84679fe3e98329e1a35e771a4a",
+      "failedTest": "pins the limits and the values that info() and encapsulate() give out"
+    },
+    {
+      "name": "the limit of the handshakes is not passed on",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "f57ed8626b1a7b846168f6c1eb2016fbb6076bef590e338061090b9fb528c52b",
+      "failedTest": "allows 8 ciphertexts on both connections together, and 16 free calls"
+    },
+    {
+      "name": "the limit of the free calls is not passed on",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "1229d86250bab82da84dae13efe1205ea409ee05d24384816337ca06416c5d72",
+      "failedTest": "allows 8 ciphertexts on both connections together, and 16 free calls"
+    },
+    {
+      "name": "your own connections are not counted",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "8d6b142efe3dfc995b36b19c4285e2feb2b1e838f4c53598e1787744741c1b49",
+      "failedTest": "allows 8 ciphertexts on both connections together, and 16 free calls"
+    },
+    {
+      "name": "Alice’s connection is not counted",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "572e2f1ace8c65e3c0fa36d6ff98d6b3ad922bfcf5799d6177d1ddbcad070623",
+      "failedTest": "allows 8 ciphertexts on both connections together, and 16 free calls"
+    },
+    {
+      "name": "the record repeats the answer as the note",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "a8811349f1c9a455ac19980265b314a89f28cadbd57b781d6b91d482be66f23a",
+      "failedTest": "records what happened, after the game only"
+    },
+    {
+      "name": "the record states the wrong refusal",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "ae97ad654f1056729c96f52c0029e8ddf97c3f4bc7ecec4801d42001474d1aaa",
+      "failedTest": "records what happened, after the game only"
+    },
+    {
+      "name": "the record states the note as read when it was not",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "a8118002e106aa1bfe2cebc5512f6e9d9583e40eddf9d7c5040f7f1d0c37672e",
+      "failedTest": "records what happened, after the game only"
+    },
+    {
+      "name": "the record leaves out the returned bytes",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "213d9f12ef622355a2014d2a9be16193f027422d5b4bfbb8f508fe8bf456ee7a",
+      "failedTest": "records what happened, after the game only"
+    },
+    {
+      "name": "the record names the wrong caller",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "8f58b046a77c690198b10bd5bd40bb0ef05d5f4c3f3d5207f7e40dd21a2a4d9f",
+      "failedTest": "records what happened, after the game only"
+    },
+    {
+      "name": "the record states return code 0",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "9fab5deaba4d003f5abe5cf42afdca5c83046c2dfdc45d1562c52065bbd68996",
+      "failedTest": "records what happened, after the game only"
+    },
+    {
+      "name": "the record leaves out Bob’s answer",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "1fa93f4a5a1760dc5a8b5b1ffd0d7c1cc3e56b17d9fcca004d772150d8de8f30",
+      "failedTest": "records what happened, after the game only"
+    },
+    {
+      "name": "the record states Alice’s length",
+      "file": "src/challenge/stale-buffer.ts",
+      "artifactSha256": "2b498c82a4954604b1979f06ded3418b86dee91ad36a48effa8fbfd6422adbc0",
+      "failedTest": "records what happened, after the game only"
+    }
+  ],
+  "allKilled": true
+}

@@ -8,3 +8,4 @@ test-results
 coverage
 .DS_Store
 chat.md
+__pycache__/

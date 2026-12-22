@@ -24,6 +24,8 @@ protocol. Sources: [FIPS 203](https://doi.org/10.6028/NIST.FIPS.203),
 
 ## What It Is
 
+This lab has seven panels and a Challenge. In the Challenge you write your own attack in Python: you read a secret note because Bob's code drops the return code of Decaps, and you measure how often it works.
+
 A KEM (key-encapsulation mechanism) lets two parties agree on a shared secret: one side encapsulates a fresh secret under the other's public key, the other decapsulates it. **ML-KEM-768** is the post-quantum KEM standardized in **FIPS 203** (Category 3, `1184`-byte public key / `2400`-byte secret key / `1088`-byte ciphertext / `32`-byte secret).
 
 The subject of this lab is the one thing FIPS 203 §6.3 (Algorithm 18, `ML-KEM.Decaps_internal`) makes non-negotiable: **Decapsulation never fails loudly.** (§7.3's `ML-KEM.Decaps`, Algorithm 21, specifies the ciphertext, decapsulation-key and hash input checks and then calls it.) It runs a Fujisaki–Okamoto (FO) transform — decrypt, re-encrypt, compare — and on a mismatch it does **not** raise an error. It returns `J(z‖c)`, a per-key pseudorandom secret derived from the implicit-rejection key `z`. Either way, the caller receives exactly 32 clean bytes. That is a deliberate security property (it closes a class of chosen-ciphertext attacks), and it means **every remaining security decision belongs to the caller.** If the caller treats "I received 32 bytes" as "I share the intended secret with the intended party," the KEM's guarantees are already gone.
@@ -39,7 +41,7 @@ The subject of this lab is the one thing FIPS 203 §6.3 (Algorithm 18, `ML-KEM.D
 
 ### What it does **NOT** prove
 
-- It does **not** run a key-recovery attack. It exposes the oracle *surface*; it does not exploit it.
+- It does **not** run a key-recovery attack. It exposes the oracle *surface*; it does not exploit it. The Challenge reads one note through a dropped return code and never learns Bob's private key.
 - It does **not** demonstrate the lattice math (LWE/NTT) inside `K-PKE.Decrypt` — that's [kyber-vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/).
 - It does **not** cover Kyber's plaintext-checking oracle attack or KyberSlash timing recovery — those are named and linked, not executed ([kyberslash](https://systemslibrarian.github.io/crypto-lab-kyberslash/)).
 - It is **not** a general memory-zeroization lab. The one memory lesson is the fail-open output buffer.
@@ -55,7 +57,33 @@ The subject of this lab is the one thing FIPS 203 §6.3 (Algorithm 18, `ML-KEM.D
 
 The **Kyber / ML-KEM security-property matrix** panel then summarises the properties by attacker access and what was actually demonstrated.
 
+**Challenge** — after the panels, you write the attack on panel 3's caller yourself, in Python, and measure it over fresh games. See the next section.
+
 **Break-it-yourself:** the tamper controls (flip a bit, corrupt the length, regenerate keys) drive the attack panels against the real primitive and verifier. The separate research-update illustration is a labelled byte-comparison model, not a run against ML-KEM.
+
+## Challenge: read the note that a dropped return code gives away
+
+Bob seals (encrypts) a secret note of 16 bytes for Alice with the session key of her connection. Your program is on the path between them. It is one Python function, `recover(oracle) -> bytes`, and it runs in the page.
+
+| Method | What the program receives | Limit in one game |
+| --- | --- | --- |
+| `oracle.info()` | Alice's ciphertext and Bob's public greeting | 16 calls together with `encapsulate()` |
+| `oracle.encapsulate()` | a new ciphertext for Bob and the shared secret inside it | 16 calls together with `info()` |
+| `oracle.connect(ciphertext)` | Bob's answer on the program's own connection, with the greeting sealed | 8 calls together with `replace_alice()` |
+| `oracle.replace_alice(ciphertext)` | Bob's answer on Alice's connection, with the note sealed | 1 call |
+
+A ciphertext may have any length from 0 to 2048 bytes. **A game is won when two things are true:** the 16 returned bytes are Alice's note, and Decaps refused the ciphertext that the program put on Alice's connection (its return code was not 0). The second rule keeps out an ordinary session opened in Alice's place, which is possible because a KEM does not say who is calling. The program can replace only Alice's ciphertext, not her confirmation tag. Every game draws a new key pair, a new session for Alice, a new session for the visitor before her, a new note and new nonces.
+
+| Program | BROKEN caller | SAFE caller |
+| --- | --- | --- |
+| Worked solution: open a session of your own, then send Alice's ciphertext with one byte removed | 100% | 0% |
+| The same, but with one bit flipped instead of a byte removed | 0% | 0% |
+| The same, but without a session of your own first | 0% | 0% |
+| Starter | 0% | 0% |
+
+These are predictions. Each 0% is a guess of 16 bytes, which is right with 1 chance in 2^128. The game uses this lab's own two callers around ML-KEM-768. It is not an attack on ML-KEM: implicit rejection does its work for every ciphertext of the right length. The mistake is in the code that drops the return code for a wrong length. In this lab's model of a library call (`oqsDecaps()` in `src/kem/callers.ts`), a wrong length gives the return code -1 and leaves the buffer as it was.
+
+**Python kit:** the page offers `kem-trap-python-kit.zip`, which plays the same games on your own computer with Python 3.10 or newer and nothing to install (`python/` in this repository). It holds the starter, the worked solution, the game with its own plain-Python ML-KEM-768, and tests.
 
 ## When to Use It
 
@@ -99,26 +127,30 @@ npm run preview    # serve the production build
 
 ## Build & Verify
 
-- **60 unit tests** (Vitest) across seven files, run in CI before deploy:
+- **73 unit tests** (Vitest) across eight files, run in CI before deploy:
   - `src/__tests__/mlkem.test.ts` — round-trips, FIPS 203 lengths, implicit-rejection (never throws on a wrong-but-well-formed ciphertext), and **3 deterministic known-answer vectors** pinned to the library reference (`src/kem/vectors.ts`).
   - `src/__tests__/malformed.test.ts` — the MAL-BIND exhibit (act 6): the two collisions on real ML-KEM-768, the §7.3 hash check, the public-key-binding fix, and an **official NIST ACVP ML-KEM-768 known-answer vector** (`src/kem/acvp-vectors.ts`) reproduced by both the reference and this lab's own FO reconstruction.
   - `src/__tests__/fo-transform.test.ts` — the transparent FO reconstruction checked **byte-for-byte against the reference `decapsulate`** across valid and tampered ciphertexts, plus `m'` recovery and `J(z‖c)` = SHAKE256(z‖c) verification.
   - `src/__tests__/callers.test.ts` — SAFE uniform rejection + confirmation, BROKEN fail-open on stale buffers, the oracle distinguisher, provenance, and the confirmation-MAC fix (verifies for the intended party, fails for the wrong one).
   - `src/__tests__/comparison-model.test.ts` — the schematic tail mutation passes only the deliberately truncated comparison, while a changed checked byte fails both.
   - `src/__tests__/util.test.ts` — byte and encoding helper checks.
+  - `src/challenge/stale-buffer.test.ts` — the Challenge game: fixed values computed with other tools (`python/fixtures/stale-buffer.json`), each win condition, each limit and each explanation.
+- **Python kit:** `npm run test:python` runs 10 tests. They compare the kit's ML-KEM-768 with NIST ACVP examples and play the starter, the solution and two weakened copies of it.
+- **Deliberate mistakes:** `npm run test:challenge-mutations` puts 70 mistakes into the Challenge game, one at a time, and requires the named test to notice each one. The results are in `mutation-evidence-challenge.json`.
+- **Challenge in the browser:** `e2e/challenge.spec.ts` runs the programs on the page and checks the late loading, the links and the accessibility of the panel.
 - **Coverage gate:** `npm run test:coverage` enforces thresholds on the cryptographic layer (`src/kem/**`), where correctness is the point — currently **98% statements / 94% branches / 96% functions / 98% lines**, gated at 95/90/95/95. The UI is covered by the e2e suites instead.
 - **Accessibility gate:** `@axe-core/playwright` scans the production build for zero WCAG 2.1 A/AA violations in **both** themes and in **both** a clean and a tampered (ALARM/REJECT) state (`e2e/a11y.spec.ts`); progressively-hidden content is revealed before scanning. A single consolidated live region and `prefers-reduced-motion` support round out the accessibility work.
 - **Cross-browser smoke:** `e2e/smoke.spec.ts` runs on **Chromium, Firefox, WebKit, and a mobile viewport** — asserting the valid / bit-flipped / length-corrupted flows, that the three verdict states (ACCEPT / REJECT / ALARM) stay visually *and* textually distinct in both themes, and that a scenario permalink restores state.
 - **Lint + bundle budget:** ESLint (typescript-eslint) and a gzip bundle budget both run in CI. The GitHub Pages deploy is blocked on any regression across all of the above.
 
 ```bash
-npm test                       # 60 unit tests, including official ACVP KATs
+npm test                       # 10 kit tests and 73 unit tests, including official ACVP KATs
 npm run build && npm run test:a11y   # a11y gate, both themes
 ```
 
 ## Performance
 
-All operations are a single ML-KEM-768 KeyGen/Encaps/Decaps (sub-millisecond each) plus small hashes; every panel re-renders synchronously on interaction with no perceptible delay. The shipped JavaScript sits at roughly **19 kB gzipped**, enforced by a **28 kB** CI budget (`npm run bundle-budget`).
+All operations are a single ML-KEM-768 KeyGen/Encaps/Decaps (sub-millisecond each) plus small hashes; every panel re-renders synchronously on interaction with no perceptible delay. The JavaScript of the first paint sits just under **28 kB gzipped**, enforced by a **28 kB** CI budget (`npm run bundle-budget`). The Challenge loads later, when a reader comes near it, and its files have their own limits in the same script: 32 kB for the panel and 10 kB for the Python loader.
 
 ## Sharing a Scenario
 

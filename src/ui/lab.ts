@@ -13,6 +13,7 @@ import {
   type FfiBuffer,
   type SenderHello,
 } from '../kem/callers.ts';
+import { isChallengeLink } from '../challenge-link.ts';
 import { decapsulateTraced } from '../kem/fo-transform.ts';
 import { coinToKey, malBindKCt, malBindKPk, type MalBindKCt, type MalBindKPk } from '../kem/malformed.ts';
 import { compareCiphertexts } from './comparison-model.ts';
@@ -219,6 +220,7 @@ function mutationControls(): HTMLElement {
 
   const copyStatus = el('span', { class: 'copy-status', role: 'status', 'aria-live': 'polite' });
   const copyLink = button('Copy scenario link', () => {
+    writeScenario(); // the address can hold #challenge
     const link = location.href;
     const done = () => {
       copyStatus.textContent = 'Link copied.';
@@ -883,5 +885,6 @@ export function buildLab(root: HTMLElement): void {
   // Narrate every change through the single announcer, after the panels register.
   subscribers.push(announce);
   announce();
-  writeScenario(); // normalize the URL to the current (possibly linked) scenario
+  // Normalize the URL to the current (possibly linked) scenario. A Challenge link keeps its address.
+  if (!isChallengeLink()) writeScenario();
 }

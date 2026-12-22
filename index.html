@@ -151,7 +151,19 @@
     else dedupeBanner();
   })();
 </script>
-    <main id="app"></main>
+    <main id="app">
+      <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
+      <!-- Plain-language on-ramp: no math, before any hex or control. -->
+      <section class="intro" aria-label="What this is">
+        <h2 class="intro-title">What is this?</h2>
+        <p class="intro-text">A KEM (key-encapsulation mechanism) lets two parties agree on a shared secret key. Quantum computers exist. Even a fault-tolerant one can be too small for Q-Day, when it could break real RSA keys. ML-KEM-768 (FIPS 203) runs on ordinary computers.</p>
+        <p class="intro-text">Here is the trap. The unscramble step — Decapsulation — never says “this ciphertext is bad.” By design it returns 32 random-looking bytes for ANY ciphertext, even a corrupted one. That is a security feature (it stops a whole class of attacks). But it means the KEM has quietly handed every remaining security decision to the program that called it. If that program assumes “I got 32 bytes” means “we share the right key,” the guarantees are already gone.</p>
+        <p class="intro-text intro-text-dim">Not production crypto — a teaching demo. The ML-KEM operations are real (@noble/post-quantum, FIPS 203, ACVP-validated) and run in your browser; the “callers” are deliberately minimal models built to expose one failure each.</p>
+      </section>
+    </main>
+    <section id="challenge" class="challenge-shell" aria-label="Challenge">
+      <p role="alert" hidden>The Challenge could not be loaded. Check your connection, then reload this page.</p>
+    </section>
     <!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">

@@ -707,6 +707,60 @@ body {
 .panel-note { font-size: 0.86rem; color: var(--text-dim); margin: 0.5rem 0 0; }
 .callout-title { font-size: 0.98rem; margin: 0 0 0.5rem; }
 
+/* ── Challenge ─────────────────────────────────────────────────────────────── */
+/* The static text of index.html waits for the hero, which main.ts puts above it. Without this rule
+   it would be painted first and then move down. Without scripts it is shown as it is. */
+@media (scripting: enabled) {
+  #app:not(:has(> .cl-hero)) { visibility: hidden; }
+}
+#app > .challenge-callout {
+  margin: 0 0 1.5rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--accent) 7%, var(--surface));
+}
+#app > .challenge-callout a { font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent-text);
+  --student-accent-hover: color-mix(in oklab, var(--accent-text) 80%, var(--text));
+  --student-accent-ink: var(--bg);
+  --student-bg: var(--code-bg);
+  --student-bg-raised: var(--surface);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: var(--border);
+  --student-border: var(--border);
+  --student-border-strong: var(--border-control);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-dim);
+  --student-neutral: var(--text-dim);
+  --student-neutral-bg: var(--surface-2);
+  --student-ok: var(--v-accept);
+  --student-ok-bg: color-mix(in oklab, var(--v-accept) 12%, var(--surface));
+  --student-ok-ink: var(--text);
+  --student-warning: var(--diff);
+  --student-warning-bg: color-mix(in oklab, var(--diff) 10%, var(--surface));
+  --student-alarm: var(--v-alarm);
+  --student-alarm-bg: color-mix(in oklab, var(--v-alarm) 12%, var(--surface));
+  --student-alarm-ink: var(--text);
+  --student-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --student-display: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  width: calc(100% - 2rem);
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  /* The sticky site header must not cover the panel's title when a link opens it. */
+  scroll-margin-top: 5rem;
+}
+/* Many code fonts draw -> and == as one sign that nobody can type. */
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {
   width: calc(100% - 2rem);
