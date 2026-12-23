@@ -119,12 +119,6 @@ npm run build      # production build to dist/
 npm run preview    # serve the production build
 ```
 
-## Related Demos
-
-- [kyber-vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) — the lattice math (LWE, NTT) inside ML-KEM.
-- [kyberslash](https://systemslibrarian.github.io/crypto-lab-kyberslash/) — the KyberSlash timing side channel and plaintext-checking oracle attacks this lab only names.
-- [commit-gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/) — commitment binding, the key-commitment idea behind provenance.
-
 ## Build & Verify
 
 - **73 unit tests** (Vitest) across eight files, run in CI before deploy:
@@ -170,8 +164,27 @@ MIT — see [`LICENSE`](./LICENSE).
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original Kyber paper.** Joppe W. Bos, Léo Ducas, Eike Kiltz, Tancrède Lepoint, Vadim Lyubashevsky, John M. Schanck, Peter Schwabe, Gregor Seiler and Damien Stehlé. CRYSTALS - Kyber: A CCA-Secure Module-Lattice-Based KEM. 2018 IEEE European Symposium on Security and Privacy (EuroS&P), IEEE, 2018, pp. 353-367. [doi:10.1109/EuroSP.2018.00032](https://doi.org/10.1109/EuroSP.2018.00032). Introduces Kyber, the module-lattice KEM that FIPS 203 standardizes as ML-KEM: it builds a CPA-secure public-key encryption scheme and applies a variant of the Fujisaki-Okamoto transform to obtain a CCA-secure KEM, the decrypt, re-encrypt and compare step that Panel 1 walks through.
 - **ML-KEM specification.** National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). The defining algorithm, encoding and decapsulation specification.
+- **NIST recommendations for using KEMs.** Gorjan Alagic, Elaine Barker, Lily Chen, Dustin Moody, Angela Robinson, Hamilton Silberg and Noah Waller. Recommendations for Key-Encapsulation Mechanisms. NIST Special Publication 800-227, National Institute of Standards and Technology, 2025. [doi:10.6028/NIST.SP.800-227](https://doi.org/10.6028/NIST.SP.800-227). Describes what a KEM is and what it is used for, and gives NIST's recommendations for implementing and using one securely. The security-property matrix cites its sections in four of its six rows, and the Challenge card links it.
+- **Side-channel plaintext-checking oracle attacks.** Prasanna Ravi, Sujoy Sinha Roy, Anupam Chattopadhyay and Shivam Bhasin. Generic Side-channel attacks on CCA-secure lattice-based PKE and KEMs. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2020(3), 2020, pp. 307-335. [doi:10.46586/tches.v2020.i3.307-335](https://doi.org/10.46586/tches.v2020.i3.307-335). Turns electromagnetic leakage from decapsulation into a plaintext-checking oracle, which reveals the binary information about the decryption result that an IND-CCA KEM normally hides, and recovers the complete secret key of six CCA-secure lattice-based schemes on an ARM Cortex-M4 (pqm4) within minutes. Panel 4 shows a caller handing out the same kind of oracle through its failure messages, and the panel's December 2026 research note covers a newer physical side-channel version.
+- **Timing attack on Fujisaki-Okamoto decapsulation.** Qian Guo, Thomas Johansson and Alexander Nilsson. A Key-Recovery Timing Attack on Post-quantum Primitives Using the Fujisaki-Okamoto Transformation and Its Application on FrodoKEM. Advances in Cryptology (CRYPTO), 2020, pp. 359-386. [doi:10.1007/978-3-030-56880-1_13](https://doi.org/10.1007/978-3-030-56880-1_13). A key-recovery timing attack on post-quantum schemes that use the Fujisaki-Okamoto transformation, applied to FrodoKEM: the timing tell that Panel 4's verbose caller models as a different code path.
+- **Attacks on the Fujisaki-Okamoto comparison.** Shivam Bhasin, Jan-Pieter D'Anvers, Daniel Heinz, Thomas Pöppelmann and Michiel Van Beirendonck. Attacking and Defending Masked Polynomial Comparison for Lattice-Based Cryptography. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2021(3), 2021, pp. 334-359. [doi:10.46586/tches.v2021.i3.334-359](https://doi.org/10.46586/tches.v2021.i3.334-359). Attacks two published masked designs of the comparison that the Fujisaki-Okamoto transform needs, with first-order side-channel attacks and, for the higher-order design, a collision attack that needs no side-channel information, and proposes a leakage test for the re-encryption step. Panel 1's research update, a comparison that skips a byte, is a different flaw in the same step.
+- **Binding properties of KEMs.** Cas Cremers, Alexander Dax and Niklas Medinger. Keeping Up with the KEMs: Stronger Security Notions for KEMs and Automated Analysis of KEM-based Protocols. ACM SIGSAC Conference on Computer and Communications Security (CCS), ACM, 2024, pp. 1046-1060. [doi:10.1145/3658644.3670283](https://doi.org/10.1145/3658644.3670283). Introduces binding properties for KEMs, which formalize in which sense a KEM's outputs uniquely determine other values, identifies re-encapsulation attacks, and finds with the Tamarin prover that the key exchange of the original Kyber paper needs stronger properties from the KEM than were proven there. Panel 6's MAL-BIND-K-CT and MAL-BIND-K-PK are binding properties of this kind, which ML-KEM lacks against a maliciously built key.
+- **KyberSlash timing attacks.** Daniel J. Bernstein, Karthikeyan Bhargavan, Shivam Bhasin, Anupam Chattopadhyay, Tee Kiah Chia, Matthias J. Kannwischer, Franziskus Kiefer, Thales Bandiera Paiva, Prasanna Ravi and Goutam Tamvada. KyberSlash: Exploiting secret-dependent division timings in Kyber implementations. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2025(2), 2025, pp. 209-234. [doi:10.46586/tches.v2025.i2.209-234](https://doi.org/10.46586/tches.v2025.i2.209-234). Two timing vulnerabilities in several Kyber implementations, the official reference code among them, that recover secret keys within minutes to hours on a Raspberry Pi 2 and an Arm Cortex-M4; the maintainers patched them. The security-property matrix names this attack and links the KyberSlash lab; this lab does not reproduce it.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/)
+- [KyberSlash](https://systemslibrarian.github.io/crypto-lab-kyberslash/)
+- [Commit Gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/)
+
+<!-- END GENERATED RELATED DEMOS -->

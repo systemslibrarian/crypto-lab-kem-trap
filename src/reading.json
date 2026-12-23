@@ -1,10 +1,66 @@
 [
   {
+    "label": "Original Kyber paper",
+    "citation": "Joppe W. Bos, Léo Ducas, Eike Kiltz, Tancrède Lepoint, Vadim Lyubashevsky, John M. Schanck, Peter Schwabe, Gregor Seiler and Damien Stehlé. CRYSTALS - Kyber: A CCA-Secure Module-Lattice-Based KEM. 2018 IEEE European Symposium on Security and Privacy (EuroS&P), IEEE, 2018, pp. 353-367.",
+    "doi": "10.1109/EuroSP.2018.00032",
+    "catalogId": "CL233",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces Kyber, the module-lattice KEM that FIPS 203 standardizes as ML-KEM: it builds a CPA-secure public-key encryption scheme and applies a variant of the Fujisaki-Okamoto transform to obtain a CCA-secure KEM, the decrypt, re-encrypt and compare step that Panel 1 walks through."
+  },
+  {
     "label": "ML-KEM specification",
     "citation": "National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024.",
     "doi": "10.6028/NIST.FIPS.203",
     "catalogId": "CL11489",
     "checkedUtc": "2026-12-21",
     "note": "The defining algorithm, encoding and decapsulation specification."
+  },
+  {
+    "label": "NIST recommendations for using KEMs",
+    "citation": "Gorjan Alagic, Elaine Barker, Lily Chen, Dustin Moody, Angela Robinson, Hamilton Silberg and Noah Waller. Recommendations for Key-Encapsulation Mechanisms. NIST Special Publication 800-227, National Institute of Standards and Technology, 2025.",
+    "doi": "10.6028/NIST.SP.800-227",
+    "catalogId": "CL15631",
+    "checkedUtc": "2026-12-23",
+    "note": "Describes what a KEM is and what it is used for, and gives NIST's recommendations for implementing and using one securely. The security-property matrix cites its sections in four of its six rows, and the Challenge card links it."
+  },
+  {
+    "label": "Side-channel plaintext-checking oracle attacks",
+    "citation": "Prasanna Ravi, Sujoy Sinha Roy, Anupam Chattopadhyay and Shivam Bhasin. Generic Side-channel attacks on CCA-secure lattice-based PKE and KEMs. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2020(3), 2020, pp. 307-335.",
+    "doi": "10.46586/tches.v2020.i3.307-335",
+    "catalogId": "CL1777",
+    "checkedUtc": "2026-12-23",
+    "note": "Turns electromagnetic leakage from decapsulation into a plaintext-checking oracle, which reveals the binary information about the decryption result that an IND-CCA KEM normally hides, and recovers the complete secret key of six CCA-secure lattice-based schemes on an ARM Cortex-M4 (pqm4) within minutes. Panel 4 shows a caller handing out the same kind of oracle through its failure messages, and the panel's December 2026 research note covers a newer physical side-channel version."
+  },
+  {
+    "label": "Timing attack on Fujisaki-Okamoto decapsulation",
+    "citation": "Qian Guo, Thomas Johansson and Alexander Nilsson. A Key-Recovery Timing Attack on Post-quantum Primitives Using the Fujisaki-Okamoto Transformation and Its Application on FrodoKEM. Advances in Cryptology (CRYPTO), 2020, pp. 359-386.",
+    "doi": "10.1007/978-3-030-56880-1_13",
+    "catalogId": "CL9660",
+    "checkedUtc": "2026-12-23",
+    "note": "A key-recovery timing attack on post-quantum schemes that use the Fujisaki-Okamoto transformation, applied to FrodoKEM: the timing tell that Panel 4's verbose caller models as a different code path."
+  },
+  {
+    "label": "Attacks on the Fujisaki-Okamoto comparison",
+    "citation": "Shivam Bhasin, Jan-Pieter D'Anvers, Daniel Heinz, Thomas Pöppelmann and Michiel Van Beirendonck. Attacking and Defending Masked Polynomial Comparison for Lattice-Based Cryptography. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2021(3), 2021, pp. 334-359.",
+    "doi": "10.46586/tches.v2021.i3.334-359",
+    "catalogId": "EP2021-0104",
+    "checkedUtc": "2026-12-23",
+    "note": "Attacks two published masked designs of the comparison that the Fujisaki-Okamoto transform needs, with first-order side-channel attacks and, for the higher-order design, a collision attack that needs no side-channel information, and proposes a leakage test for the re-encryption step. Panel 1's research update, a comparison that skips a byte, is a different flaw in the same step."
+  },
+  {
+    "label": "Binding properties of KEMs",
+    "citation": "Cas Cremers, Alexander Dax and Niklas Medinger. Keeping Up with the KEMs: Stronger Security Notions for KEMs and Automated Analysis of KEM-based Protocols. ACM SIGSAC Conference on Computer and Communications Security (CCS), ACM, 2024, pp. 1046-1060.",
+    "doi": "10.1145/3658644.3670283",
+    "catalogId": "CL8519",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces binding properties for KEMs, which formalize in which sense a KEM's outputs uniquely determine other values, identifies re-encapsulation attacks, and finds with the Tamarin prover that the key exchange of the original Kyber paper needs stronger properties from the KEM than were proven there. Panel 6's MAL-BIND-K-CT and MAL-BIND-K-PK are binding properties of this kind, which ML-KEM lacks against a maliciously built key."
+  },
+  {
+    "label": "KyberSlash timing attacks",
+    "citation": "Daniel J. Bernstein, Karthikeyan Bhargavan, Shivam Bhasin, Anupam Chattopadhyay, Tee Kiah Chia, Matthias J. Kannwischer, Franziskus Kiefer, Thales Bandiera Paiva, Prasanna Ravi and Goutam Tamvada. KyberSlash: Exploiting secret-dependent division timings in Kyber implementations. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2025(2), 2025, pp. 209-234.",
+    "doi": "10.46586/tches.v2025.i2.209-234",
+    "catalogId": "CL174",
+    "checkedUtc": "2026-12-23",
+    "note": "Two timing vulnerabilities in several Kyber implementations, the official reference code among them, that recover secret keys within minutes to hours on a Raspberry Pi 2 and an Arm Cortex-M4; the maintainers patched them. The security-property matrix names this attack and links the KyberSlash lab; this lab does not reproduce it."
   }
 ]

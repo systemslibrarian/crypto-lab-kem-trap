@@ -92,11 +92,24 @@ test.describe('Side-channel PC-oracle note (ePrint 2026/3152)', () => {
         `${reference.label}. ${reference.citation} doi:${reference.doi}. ${reference.note}`.replace(/\s+/g, ' ').trim(),
       );
     }
+    // Related demos is generated after the reading list from src/related.json.
+    const relatedLabs = JSON.parse(readFileSync(join(here, '..', 'src', 'related.json'), 'utf8')) as {
+      id: string; title: string;
+    }[];
+    const related = page.locator('#further-reading + nav.related-demos');
+    await expect(related).toBeVisible();
+    expect(await related.evaluate(el => el.closest('main, details, [hidden]'))).toBeNull();
+    await expect(related.locator('h2')).toHaveText('Related demos');
+    await expect(related.locator('a')).toHaveText(relatedLabs.map(lab => lab.title));
+    for (const [i, lab] of relatedLabs.entries()) {
+      await expect(related.locator('a').nth(i)).toHaveAttribute('href', `https://systemslibrarian.github.io/crypto-lab-${lab.id}/`);
+    }
     // The Challenge is an addition too: one link under the hero and one section after the exhibits.
     const added = page.locator('.cl-hero + .challenge-callout, main + #challenge');
     await expect(added).toHaveCount(2);
     await expect(added.first()).toHaveText('🎯 Challenge — write your own attack in Python and measure it →');
     // Verify all added reading copy before comparing the original page snapshot.
+    await related.evaluate(el => el.remove());
     await reading.evaluate(el => el.remove());
     await added.evaluateAll(nodes => nodes.forEach(node => node.remove()));
     const visible = String(await page.evaluate(`document.getElementById('${ID}')?.remove(), document.body.innerText`));

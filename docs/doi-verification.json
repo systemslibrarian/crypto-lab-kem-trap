@@ -17,6 +17,147 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/203/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.203",
       "note": null
+    },
+    {
+      "catalogId": "CL233",
+      "doi": "10.1109/EuroSP.2018.00032",
+      "title": "CRYSTALS - Kyber: A CCA-Secure Module-Lattice-Based KEM",
+      "authors": [
+        "Joppe W. Bos",
+        "Léo Ducas",
+        "Eike Kiltz",
+        "Tancrède Lepoint",
+        "Vadim Lyubashevsky",
+        "John M. Schanck",
+        "Peter Schwabe",
+        "Gregor Seiler",
+        "Damien Stehlé"
+      ],
+      "year": "2018",
+      "venue": "IEEE European Symposium on Security and Privacy (EuroS&P)",
+      "publisher": "Institute of Electrical and Electronics Engineers",
+      "pages": "353-367",
+      "citation": "Joppe W. Bos, Léo Ducas, Eike Kiltz, Tancrède Lepoint, Vadim Lyubashevsky, John M. Schanck, Peter Schwabe, Gregor Seiler and Damien Stehlé. CRYSTALS - Kyber: A CCA-Secure Module-Lattice-Based KEM. 2018 IEEE European Symposium on Security and Privacy (EuroS&P), IEEE, 2018, pp. 353-367.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/EuroSP.2018.00032",
+      "checkedUtc": "2026-12-23",
+      "note": "The catalog row is the IACR ePrint version (2017, no DOI); the DOI is the published EuroS&P 2018 version with the same title and first author."
+    },
+    {
+      "catalogId": "CL15631",
+      "doi": "10.6028/NIST.SP.800-227",
+      "title": "Recommendations for key-encapsulation mechanisms",
+      "authors": [
+        "Gorjan Alagic",
+        "Elaine Barker",
+        "Lily Chen",
+        "Dustin Moody",
+        "Angela Robinson",
+        "Hamilton Silberg",
+        "Noah D Waller"
+      ],
+      "year": "2025",
+      "venue": "NIST Special Publication 800-227",
+      "publisher": "National Institute of Standards and Technology",
+      "citation": "Gorjan Alagic, Elaine Barker, Lily Chen, Dustin Moody, Angela Robinson, Hamilton Silberg and Noah Waller. Recommendations for Key-Encapsulation Mechanisms. NIST Special Publication 800-227, National Institute of Standards and Technology, 2025.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.6028/NIST.SP.800-227",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL1777",
+      "doi": "10.46586/tches.v2020.i3.307-335",
+      "title": "Generic Side-channel attacks on CCA-secure lattice-based PKE and KEMs",
+      "authors": [
+        "Prasanna Ravi",
+        "Sujoy Sinha Roy",
+        "Anupam Chattopadhyay",
+        "Shivam Bhasin"
+      ],
+      "year": "2020",
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
+      "publisher": "International Association for Cryptologic Research",
+      "pages": "307-335",
+      "citation": "Prasanna Ravi, Sujoy Sinha Roy, Anupam Chattopadhyay and Shivam Bhasin. Generic Side-channel attacks on CCA-secure lattice-based PKE and KEMs. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2020(3), 2020, pp. 307-335.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2020.i3.307-335",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL9660",
+      "doi": "10.1007/978-3-030-56880-1_13",
+      "title": "A Key-Recovery Timing Attack on Post-quantum Primitives Using the Fujisaki-Okamoto Transformation and Its Application on FrodoKEM",
+      "authors": [
+        "Qian Guo",
+        "Thomas Johansson",
+        "Alexander Nilsson"
+      ],
+      "year": "2020",
+      "venue": "Advances in Cryptology – CRYPTO 2020",
+      "publisher": "Springer Science+Business Media",
+      "pages": "359-386",
+      "citation": "Qian Guo, Thomas Johansson and Alexander Nilsson. A Key-Recovery Timing Attack on Post-quantum Primitives Using the Fujisaki-Okamoto Transformation and Its Application on FrodoKEM. Advances in Cryptology (CRYPTO), 2020, pp. 359-386.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-56880-1_13",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "EP2021-0104",
+      "doi": "10.46586/tches.v2021.i3.334-359",
+      "title": "Attacking and Defending Masked Polynomial Comparison for Lattice-Based Cryptography",
+      "authors": [
+        "Shivam Bhasin",
+        "Jan-Pieter D’Anvers",
+        "Daniel Heinz",
+        "Thomas Pöppelmann",
+        "Michiel Van Beirendonck"
+      ],
+      "year": "2021",
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
+      "publisher": "International Association for Cryptologic Research",
+      "pages": "334-359",
+      "citation": "Shivam Bhasin, Jan-Pieter D'Anvers, Daniel Heinz, Thomas Pöppelmann and Michiel Van Beirendonck. Attacking and Defending Masked Polynomial Comparison for Lattice-Based Cryptography. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2021(3), 2021, pp. 334-359.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2021.i3.334-359",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL8519",
+      "doi": "10.1145/3658644.3670283",
+      "title": "Keeping Up with the KEMs: Stronger Security Notions for KEMs and Automated Analysis of KEM-based Protocols",
+      "authors": [
+        "Cas J. F. Cremers",
+        "Alexander Dax",
+        "Niklas Medinger"
+      ],
+      "year": "2024",
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "publisher": "Association for Computing Machinery",
+      "pages": "1046-1060",
+      "citation": "Cas Cremers, Alexander Dax and Niklas Medinger. Keeping Up with the KEMs: Stronger Security Notions for KEMs and Automated Analysis of KEM-based Protocols. ACM SIGSAC Conference on Computer and Communications Security (CCS), ACM, 2024, pp. 1046-1060.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3658644.3670283",
+      "checkedUtc": "2026-12-23",
+      "note": "The catalog row gives 2023, the year of the IACR ePrint version; its DOI and venue are this CCS 2024 publication."
+    },
+    {
+      "catalogId": "CL174",
+      "doi": "10.46586/tches.v2025.i2.209-234",
+      "title": "KyberSlash: Exploiting secret-dependent division timings in Kyber implementations",
+      "authors": [
+        "Daniel J. Bernstein",
+        "Karthikeyan Bhargavan",
+        "Shivam Bhasin",
+        "Anupam Chattopadhyay",
+        "Tee Kiah Chia",
+        "Matthias J. Kannwischer",
+        "Franziskus Kiefer",
+        "Thales Bandiera Paiva",
+        "Prasanna Ravi",
+        "Goutam Tamvada"
+      ],
+      "year": "2025",
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
+      "publisher": "International Association for Cryptologic Research",
+      "pages": "209-234",
+      "citation": "Daniel J. Bernstein, Karthikeyan Bhargavan, Shivam Bhasin, Anupam Chattopadhyay, Tee Kiah Chia, Matthias J. Kannwischer, Franziskus Kiefer, Thales Bandiera Paiva, Prasanna Ravi and Goutam Tamvada. KyberSlash: Exploiting secret-dependent division timings in Kyber implementations. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2025(2), 2025, pp. 209-234.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2025.i2.209-234",
+      "checkedUtc": "2026-12-23",
+      "note": "The catalog row gives 2024, the year of the IACR ePrint version; its DOI is this TCHES 2025(2) publication."
     }
   ]
 }
