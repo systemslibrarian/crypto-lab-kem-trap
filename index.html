@@ -151,6 +151,7 @@
     else dedupeBanner();
   })();
 </script>
+    <div class="page-column">
     <main id="app">
       <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
       <!-- Plain-language on-ramp: no math, before any hex or control. -->
@@ -160,6 +161,18 @@
         <p class="intro-text">Here is the trap. The unscramble step — Decapsulation — never says “this ciphertext is bad.” By design it returns 32 random-looking bytes for ANY ciphertext, even a corrupted one. That is a security feature (it stops a whole class of attacks). But it means the KEM has quietly handed every remaining security decision to the program that called it. If that program assumes “I got 32 bytes” means “we share the right key,” the guarantees are already gone.</p>
         <p class="intro-text intro-text-dim">Not production crypto — a teaching demo. The ML-KEM operations are real (@noble/post-quantum, FIPS 203, ACVP-validated) and run in your browser; the “callers” are deliberately minimal models built to expose one failure each.</p>
       </section>
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#fo"><span class="exhibit-strip-num" aria-hidden="true">01</span> The Fujisaki–Okamoto branch</a></li>
+          <li><a class="exhibit-strip-item" href="#callers"><span class="exhibit-strip-num" aria-hidden="true">02</span> Same ciphertext, two callers</a></li>
+          <li><a class="exhibit-strip-item" href="#buffer"><span class="exhibit-strip-num" aria-hidden="true">03</span> The fail-open output buffer</a></li>
+          <li><a class="exhibit-strip-item" href="#oracle"><span class="exhibit-strip-num" aria-hidden="true">04</span> The oracle a chatty caller hands out</a></li>
+          <li><a class="exhibit-strip-item" href="#provenance"><span class="exhibit-strip-num" aria-hidden="true">05</span> Provenance</a></li>
+          <li><a class="exhibit-strip-item" href="#malformed"><span class="exhibit-strip-num" aria-hidden="true">06</span> Keys that bind nothing</a></li>
+          <li><a class="exhibit-strip-item" href="#security-properties"><span class="exhibit-strip-num" aria-hidden="true">07</span> Security-property matrix</a></li>
+          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">08</span> Challenge</a></li>
+        </ol>
+      </nav>
     </main>
     <section id="challenge" class="challenge-shell" aria-label="Challenge">
       <p role="alert" hidden>The Challenge could not be loaded. Check your connection, then reload this page.</p>
@@ -198,6 +211,7 @@
 <footer class="scripture-footer">
       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
     </footer>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

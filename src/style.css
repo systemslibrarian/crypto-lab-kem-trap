@@ -106,12 +106,18 @@ body {
 .security-matrix td p { margin: 0 0 .65rem; }
 .matrix-links { display: grid; gap: .6rem; }
 
+/* The page's content column. <main id="app"> and the end of the page (the Challenge, Further reading,
+   Related demos and the footer) share it, so they have the same left and right edges. */
+.page-column {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 clamp(0.9rem, 3vw, 2rem);
+}
+
 /* Base rules scoped to #app so they never fight the always-dark shared top bar. */
 #app {
   display: block;
-  max-width: var(--maxw);
-  margin: 0 auto;
-  padding: 0 clamp(0.9rem, 3vw, 2rem) 3rem;
+  padding-bottom: 3rem;
 }
 #app p {
   margin: 0 0 0.75rem;
@@ -182,6 +188,10 @@ body {
   background: var(--surface);
   padding: clamp(1rem, 3vw, 1.5rem);
   margin-bottom: 1.25rem;
+}
+/* An exhibit opened from the strip keeps its title clear of the sticky top bar. */
+.panel {
+  scroll-margin-top: 5rem;
 }
 .controls-panel {
   border-color: var(--accent-line);
@@ -656,19 +666,91 @@ body {
   letter-spacing: 0.08em;
 }
 
-/* ── Scripture footer ──────────────────────────────────────────────────────── */
-.scripture-footer {
-  max-width: var(--maxw);
-  margin: 1rem auto 0;
-  padding: 1.5rem clamp(0.9rem, 3vw, 2rem) 2.5rem;
-  border-top: 1px solid var(--border);
-  text-align: center;
-}
-.scripture-footer p {
+/* ── Exhibit strip ─────────────────────────────────────────────────────────── */
+/* --strip-line is the cell boundary: the lab's control-border colour, which reaches 3:1 against the page
+   background and against a cell, hovered or not. Each cell draws its own top and left line; the list draws
+   the right and bottom edge, so every cell keeps a 3:1 edge. The item rules carry #app so that the
+   lab's link rule (#app a) does not underline and recolour the cells. */
+.exhibit-strip { --strip-line: var(--border-control); margin: 1.25rem 0; }
+.exhibit-strip > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
   margin: 0;
-  color: var(--text-dim);
-  font-style: italic;
-  font-size: 0.9rem;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol > li { display: flex; }
+#app .exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
+#app .exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+#app .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent-line); outline-offset: -2px; border-radius: 0; }
+#app .exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent-line); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* ── The end of the page: Further reading, Related demos, scripture footer ─── */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+#further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent-text);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent-line); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; font-style: italic; font-size: 0.9rem; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
 }
 
 @media (max-width: 640px) {
@@ -748,9 +830,7 @@ body {
   --student-alarm-ink: var(--text);
   --student-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --student-display: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
+  margin: 1.5rem 0;
   padding: clamp(1rem, 3vw, 1.5rem);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -760,20 +840,3 @@ body {
 }
 /* Many code fonts draw -> and == as one sign that nobody can type. */
 #challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
-
-#further-reading, #further-reading * { box-sizing: border-box; }
-#further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-  color: var(--text);
-  overflow-wrap: anywhere;
-}
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
-#further-reading li + li { margin-top: 0.9rem; }
-#further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }

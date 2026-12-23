@@ -108,7 +108,20 @@ test.describe('Side-channel PC-oracle note (ePrint 2026/3152)', () => {
     const added = page.locator('.cl-hero + .challenge-callout, main + #challenge');
     await expect(added).toHaveCount(2);
     await expect(added.first()).toHaveText('🎯 Challenge — write your own attack in Python and measure it →');
+    // The exhibit strip of the shared page layout is an addition: one numbered link to each exhibit, then the Challenge.
+    const strip = page.locator('main nav.exhibit-strip[aria-label="Exhibits"]');
+    await expect(strip).toHaveCount(1);
+    const targets = ['fo', 'callers', 'buffer', 'oracle', 'provenance', 'malformed', 'security-properties', 'challenge'];
+    await expect(strip.locator('a.exhibit-strip-item')).toHaveCount(targets.length);
+    for (const [i, id] of targets.entries()) {
+      const link = strip.locator('a.exhibit-strip-item').nth(i);
+      await expect(link).toHaveAttribute('href', `#${id}`);
+      await expect(link.locator('.exhibit-strip-num')).toHaveText(String(i + 1).padStart(2, '0'));
+      await expect(page.locator(`#${id}`)).toHaveCount(1);
+    }
+    await expect(strip.getByRole('link', { name: 'Challenge', exact: true })).toHaveAttribute('href', '#challenge');
     // Verify all added reading copy before comparing the original page snapshot.
+    await strip.evaluate(el => el.remove());
     await related.evaluate(el => el.remove());
     await reading.evaluate(el => el.remove());
     await added.evaluateAll(nodes => nodes.forEach(node => node.remove()));
