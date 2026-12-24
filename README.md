@@ -129,7 +129,7 @@ npm run preview    # serve the production build
   - `src/__tests__/comparison-model.test.ts` — the schematic tail mutation passes only the deliberately truncated comparison, while a changed checked byte fails both.
   - `src/__tests__/util.test.ts` — byte and encoding helper checks.
   - `src/challenge/stale-buffer.test.ts` — the Challenge game: fixed values computed with other tools (`python/fixtures/stale-buffer.json`), each win condition, each limit and each explanation.
-- **Python kit:** `npm run test:python` runs 10 tests. They compare the kit's ML-KEM-768 with NIST ACVP examples and play the starter, the solution and two weakened copies of it.
+- **Python kit:** `npm run test:python` runs 17 tests. They compare the kit's ML-KEM-768 with NIST ACVP examples and play the starter, the solution and two weakened copies of it.
 - **Deliberate mistakes:** `npm run test:challenge-mutations` puts 70 mistakes into the Challenge game, one at a time, and requires the named test to notice each one. The results are in `mutation-evidence-challenge.json`.
 - **Challenge in the browser:** `e2e/challenge.spec.ts` runs the programs on the page and checks the late loading, the links and the accessibility of the panel.
 - **Coverage gate:** `npm run test:coverage` enforces thresholds on the cryptographic layer (`src/kem/**`), where correctness is the point — currently **98% statements / 94% branches / 96% functions / 98% lines**, gated at 95/90/95/95. The UI is covered by the e2e suites instead.
@@ -138,7 +138,7 @@ npm run preview    # serve the production build
 - **Lint + bundle budget:** ESLint (typescript-eslint) and a gzip bundle budget both run in CI. The GitHub Pages deploy is blocked on any regression across all of the above.
 
 ```bash
-npm test                       # 10 kit tests and 73 unit tests, including official ACVP KATs
+npm test                       # 17 kit tests and 73 unit tests, including official ACVP KATs
 npm run build && npm run test:a11y   # a11y gate, both themes
 ```
 
