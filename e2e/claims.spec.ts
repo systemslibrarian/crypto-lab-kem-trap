@@ -129,7 +129,14 @@ test.describe('Side-channel PC-oracle note (ePrint 2026/3152)', () => {
     // Hidden textContent is not compared: see textContentNote in the baseline.
     const quantumScope = 'A KEM (key-encapsulation mechanism) lets two parties agree on a shared secret key. Quantum computers exist. Even a fault-tolerant one can be too small for Q-Day, when it could break real RSA keys. ML-KEM-768 (FIPS 203) runs on ordinary computers.';
     expect(normalise(visible)).toContain(quantumScope);
-    const priorCopy = normalise(visible).replace(quantumScope, 'A KEM (key-encapsulation mechanism) is how two parties agree on a shared secret key. One side scrambles a fresh secret under the other’s public key; the other side unscrambles it. ML-KEM-768 is the post-quantum KEM NIST standardized in FIPS 203.');
+    // Implicit rejection covers ciphertexts of the right length only; FIPS 203 §7.3 refuses any other length.
+    const trapScope = 'Here is the trap. When a ciphertext has the right length but was changed on the way, the unscramble step — Decapsulation — does not report it. By design it still returns 32 random-looking bytes, just not the right ones. That is a security feature (it stops a whole class of attacks). A ciphertext of the wrong length is different: it is refused with an error, as Panel 3 shows. So two checks are left to the program that called the KEM: handle that error, and never take “I got 32 bytes” as proof that “we share the right key.” If it skips one of them, the guarantees are already gone.';
+    expect(normalise(visible)).toContain(trapScope);
+    const whyScope = 'Decaps returns 32 bytes for any ciphertext of the right length, by design, so a single';
+    expect(normalise(visible)).toContain(whyScope);
+    const priorCopy = normalise(visible).replace(quantumScope, 'A KEM (key-encapsulation mechanism) is how two parties agree on a shared secret key. One side scrambles a fresh secret under the other’s public key; the other side unscrambles it. ML-KEM-768 is the post-quantum KEM NIST standardized in FIPS 203.')
+      .replace(trapScope, 'Here is the trap. The unscramble step — Decapsulation — never says “this ciphertext is bad.” By design it returns 32 random-looking bytes for ANY ciphertext, even a corrupted one. That is a security feature (it stops a whole class of attacks). But it means the KEM has quietly handed every remaining security decision to the program that called it. If that program assumes “I got 32 bytes” means “we share the right key,” the guarantees are already gone.')
+      .replace(whyScope, 'Decaps returns 32 bytes for any ciphertext by design, so a single');
     expect(createHash('sha256').update(priorCopy).digest('hex')).toBe(baseline.sha256);
   });
 

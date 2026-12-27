@@ -2,7 +2,8 @@
 //
 // The lab's whole thesis lives in the separation of two ideas that callers
 // routinely collapse into one:
-//   - the CRYPTOGRAPHIC RESULT  — what Decaps literally returned (always 32 bytes)
+//   - the CRYPTOGRAPHIC RESULT  — what Decaps literally returned (32 bytes for
+//     every ciphertext of the right length)
 //   - the SECURITY VERDICT      — whether the system should trust those bytes
 // These are modelled as distinct fields everywhere and never merged.
 

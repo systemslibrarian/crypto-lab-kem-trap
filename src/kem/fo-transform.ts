@@ -52,8 +52,8 @@ const mod = (x: number): number => {
 /**
  * K-PKE.Decrypt (FIPS 203 Algorithm 15), reconstructed transparently.
  * Recovers the 32-byte message m' that Decaps derives from a ciphertext — for
- * ANY ciphertext, well-formed or tampered. This is what makes it possible to
- * show the re-encryption diverging on an adversarial input.
+ * ANY ciphertext of the right length, well-formed or tampered. This is what makes
+ * it possible to show the re-encryption diverging on an adversarial input.
  */
 export function kPkeDecrypt(ciphertext: Uint8Array, dkPke: Uint8Array): Uint8Array {
   const { K, du, dv, c1Bytes } = PARAMS;

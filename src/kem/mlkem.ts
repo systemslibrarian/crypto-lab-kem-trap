@@ -58,7 +58,8 @@ export function encapsulate(publicKey: Uint8Array, message?: Uint8Array): Encaps
 }
 
 /**
- * Decaps — the reference implementation. ALWAYS returns 32 bytes. Never throws
+ * Decaps — the reference implementation. Returns 32 bytes for every ciphertext of
+ * the right length and throws for any other length (FIPS 203 §7.3). It never throws
  * for a well-formed-but-wrong ciphertext: on a re-encryption mismatch it returns
  * the implicit-rejection secret K̄ = J(z||c) instead of signalling failure. That
  * silence is the entire subject of this lab.

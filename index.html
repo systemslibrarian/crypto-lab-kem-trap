@@ -17,7 +17,7 @@
     <title>KEM Trap — crypto-lab</title>
     <meta
       name="description"
-      content="Interactive ML-KEM-768 (FIPS 203) demo: decapsulation returns 32 bytes for any ciphertext by design, so every security property lives in the code that calls it."
+      content="Interactive ML-KEM-768 (FIPS 203) demo: decapsulation returns 32 bytes for any ciphertext of the right length, by design, so every security property lives in the code that calls it."
     />
     <link rel="canonical" href="https://systemslibrarian.github.io/crypto-lab-kem-trap/" />
     <link
@@ -32,7 +32,7 @@
     <meta property="og:title" content="KEM Trap — ML-KEM-768 decapsulation failure semantics" />
     <meta
       property="og:description"
-      content="ML-KEM-768 (FIPS 203) Decaps returns 32 bytes for any ciphertext by design — watch a correct KEM destroyed by the code that calls it."
+      content="ML-KEM-768 (FIPS 203) Decaps returns 32 bytes for any ciphertext of the right length, by design — watch a correct KEM destroyed by the code that calls it."
     />
     <meta property="og:url" content="https://systemslibrarian.github.io/crypto-lab-kem-trap/" />
     <meta property="og:image" content="https://systemslibrarian.github.io/crypto-lab-kem-trap/og-image.png" />
@@ -42,7 +42,7 @@
     <meta name="twitter:title" content="KEM Trap — ML-KEM-768 decapsulation failure semantics" />
     <meta
       name="twitter:description"
-      content="Decaps returns 32 bytes for any ciphertext by design — every security property lives in the caller. A FIPS 203 teaching demo."
+      content="Decaps returns 32 bytes for any ciphertext of the right length, by design — every security property lives in the caller. A FIPS 203 teaching demo."
     />
     <meta name="twitter:image" content="https://systemslibrarian.github.io/crypto-lab-kem-trap/og-image.png" />
   </head>
@@ -158,7 +158,7 @@
       <section class="intro" aria-label="What this is">
         <h2 class="intro-title">What is this?</h2>
         <p class="intro-text">A KEM (key-encapsulation mechanism) lets two parties agree on a shared secret key. Quantum computers exist. Even a fault-tolerant one can be too small for Q-Day, when it could break real RSA keys. ML-KEM-768 (FIPS 203) runs on ordinary computers.</p>
-        <p class="intro-text">Here is the trap. The unscramble step — Decapsulation — never says “this ciphertext is bad.” By design it returns 32 random-looking bytes for ANY ciphertext, even a corrupted one. That is a security feature (it stops a whole class of attacks). But it means the KEM has quietly handed every remaining security decision to the program that called it. If that program assumes “I got 32 bytes” means “we share the right key,” the guarantees are already gone.</p>
+        <p class="intro-text">Here is the trap. When a ciphertext has the right length but was changed on the way, the unscramble step — Decapsulation — does not report it. By design it still returns 32 random-looking bytes, just not the right ones. That is a security feature (it stops a whole class of attacks). A ciphertext of the wrong length is different: it is refused with an error, as Panel 3 shows. So two checks are left to the program that called the KEM: handle that error, and never take “I got 32 bytes” as proof that “we share the right key.” If it skips one of them, the guarantees are already gone.</p>
         <p class="intro-text intro-text-dim">Not production crypto — a teaching demo. The ML-KEM operations are real (@noble/post-quantum, FIPS 203, ACVP-validated) and run in your browser; the “callers” are deliberately minimal models built to expose one failure each.</p>
       </section>
       <nav class="exhibit-strip" aria-label="Exhibits">
