@@ -16,9 +16,12 @@ export function watchChallenge(section: HTMLElement): void {
   const follow = (): void => { if (isChallengeLink()) void load(); };
   follow();
   addEventListener('hashchange', follow);
-  new IntersectionObserver((entries, observer) => {
-    if (!entries.at(-1)?.isIntersecting) return;
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
     observer.disconnect();
     void load();
-  }, { rootMargin: '600px' }).observe(section);
+  }, { rootMargin: '600px' });
+  // An observer reports only changes, so a reader who jumps past the Challenge (find in page, or a reload
+  // that keeps the place) never brings it near the screen. Watching what follows it loads the panel for them too.
+  for (let block: Element | null = section; block; block = block.nextElementSibling) observer.observe(block);
 }

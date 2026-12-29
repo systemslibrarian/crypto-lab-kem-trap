@@ -355,3 +355,19 @@ test.describe('Python Challenge', () => {
     });
   }
 });
+
+test('a reader who lands below the Challenge still gets its panel', async ({ page }) => {
+  // On a phone the reading list alone is taller than the screen, so the end of the page is well past the
+  // Challenge. An observer reports only changes, so one that watched the Challenge alone stayed silent here.
+  await page.setViewportSize({ width: 390, height: 600 });
+  await page.goto('.');
+  await expect(page.locator('.scripture-footer')).toBeAttached();
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('#student-code')).toHaveCount(0);
+  const below = await page.evaluate(() => {
+    document.querySelector('.scripture-footer')!.scrollIntoView({ block: 'end', behavior: 'instant' });
+    return -document.querySelector('#challenge')!.getBoundingClientRect().bottom;
+  });
+  expect(below, 'the jump lands farther below the Challenge than its loading margin').toBeGreaterThan(600);
+  await expect(page.locator('#student-code')).toHaveCount(1, { timeout: 60_000 });
+});
